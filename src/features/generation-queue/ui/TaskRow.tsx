@@ -9,6 +9,9 @@ import { TaskActions } from "./TaskActions";
 
 interface TaskRowProps {
   task: GenerationTask;
+  onCancel?: () => void;
+  onRetry?: () => void;
+  onDelete?: () => void;
 }
 
 const typeIcon: Record<GenType, ComponentType<{ className?: string }>> = {
@@ -26,7 +29,7 @@ function getMeta(task: GenerationTask): string {
   return `${formatEta(task.etaSeconds)} · ${formatCredits(task.credits)}`;
 }
 
-export function TaskRow({ task }: TaskRowProps) {
+export function TaskRow({ task, onCancel, onRetry, onDelete }: TaskRowProps) {
   const Icon = typeIcon[task.type];
   const isRunning = task.status === "running";
 
@@ -65,7 +68,7 @@ export function TaskRow({ task }: TaskRowProps) {
           </span>
         )}
         <StatusBadge status={task.status} />
-        <TaskActions status={task.status} />
+        <TaskActions status={task.status} onCancel={onCancel} onRetry={onRetry} onDelete={onDelete} />
       </div>
     </article>
   );

@@ -347,3 +347,74 @@ This file records what was done, why it was done, and which decisions were made 
 
 **Verification:**
 - `npm run build` passed.
+
+## 2026-06-24 (продолжение)
+
+## Phase 2: Queue Logic
+
+### Tasks 11–14: Reducer, Selectors, Engine, Provider, Persistence, UI Wiring
+
+**Done:**
+- Created `src/features/generation-queue/model/queueReducer.ts`: state shape (`tasks`, `filters`, `loading`, `error`), all required actions (INITIALIZE, INIT_ERROR, RETRY_INIT, TICK, START, COMPLETE, FAIL, CANCEL, RETRY, DELETE, CLEAR_DONE, SET_FILTER_STATUS, SET_SORT, SET_SEARCH).
+- Created `src/features/generation-queue/model/selectors.ts`: `selectCounts`, `selectActiveTasks`, `selectRunningTasks`, `selectQueuedTasks`, `selectAverageProgress`, `selectVisibleTasks` (filters + sort + search combined).
+- Created `src/features/generation-queue/model/useQueue.ts`: public hook exposing state values and action callbacks.
+- Created `src/features/generation-queue/model/QueueProvider.tsx`: `useReducer` + context, simulated 600ms init delay, 5% random init failure, localStorage save/restore (running tasks converted to queued on reload), engine lifecycle.
+- Created `src/features/generation-queue/model/queueEngine.ts`: `MAX_CONCURRENT = 2`, FIFO slot management, per-task `setInterval` ticks (500ms), type-dependent durations (text 8s / image 12s / audio 20s / video 30s), ~15% random failure with varied error messages, immediate `stopTimer` on cancel, full `destroy()` on unmount.
+- Mounted `QueueProvider` in `src/app/providers/AppProviders.tsx` via public `@/features/generation-queue` API.
+- `GenerationQueue.tsx` (widget): replaced static seed with `useQueue`; wired loading/error/empty/no-results states, stats, toolbar filters/sort/search with 300ms debounce, task list with per-task cancel/retry/delete, `clearDone` button.
+- `GlobalGenerationStatusBar.tsx`: removed seed dependency; reads `activeTasks` and `averageProgress` from `useQueue` — single source of truth confirmed.
+- `QueueToolbar.tsx`, `TaskActions.tsx`, `TaskRow.tsx`, `TaskCard.tsx`: all accept and forward action callbacks.
+- `EmptyState.tsx`: added `filtered` prop for no-results vs truly empty state.
+
+**Persistence decision:** Running tasks are converted to `queued` on localStorage restore. This is deterministic and safe — a client-only mock engine cannot safely resume mid-progress state after reload.
+
+**Verification:**
+- `npm run build` passed (✓).
+- `npm run lint` passed (0 errors, 16 pre-existing fast-refresh warnings only).
+
+## Open Items After Phase 2
+
+- Task 15 browser checks pending: max 2 concurrent, cancel stops progress, retry queues task, status bar hides when idle, counts match between bar and page, localStorage restore.
+- Phase 3 (bonus) not started: tests, undo/optimistic UI, type filter, keyboard/aria improvements.
+
+## Phase 2 Bug Fixes And Polish
+
+### Queue Engine Not Starting (Bug Fix)
+
+**Problem:**
+Two bugs prevented the queue from running at all after page load.
+
+1. **Timer cleanup order in `tick()`**: cleanup ran AFTER `startTask` calls. Newly created timers were immediately killed because the task IDs were not yet in `runningIds` (computed from the pre-START snapshot).
+2. **Seed normalization missing**: `generationTaskSeed` contains tasks with `status: "running"`. The engine only picks up `queued` tasks in `tick()`, so seed running tasks sat frozen forever.
+
+**Fixed:**
+- `queueEngine.ts`: moved timer cleanup BEFORE `startTask` loop so new timers are never touched by the cleanup pass.
+- `QueueProvider.tsx`: normalize seed tasks the same way as localStorage restore — `running → queued, progress → 0` — before dispatching `INITIALIZE`.
+
+### Empty Queue After Reload (Bug Fix)
+
+**Problem:** Page showed "Здесь пока пусто" on load. `localStorage` had stored `[]` from a previous broken session. `[] ?? generationTaskSeed` returns `[]` (empty array is not `null`), so seed was never used.
+
+**Fixed:**
+- `STORAGE_KEY` bumped to `era2:generation-queue:v1` to bust stale cache.
+- `loadFromStorage`: returns `null` when parsed array is empty, so seed is used as fallback.
+
+### Demo Reset Button
+
+**Done:**
+- Added `resetToSeed()` to `useQueue`: calls `engine.destroy()` to stop all timers, then dispatches `INITIALIZE` with normalized seed.
+- Added «Демо» button in the queue page header (always visible, desktop and mobile).
+- Added «Запустить демо снова» button inside `EmptyState` when queue is empty and not filtered.
+
+### Sort Dropdown Styling
+
+**Done:**
+- Replaced native `<select>` in `QueueToolbar` with `DropdownMenu` (Radix UI) styled in ERA2 design language.
+- Trigger: rounded-full pill matching status filter chips, ChevronDown rotates 180° on open.
+- Menu: `rounded-[12px]`, `bg-[var(--c-bg-2)]`, dark shadow, `p-1` padding, `rounded-[8px]` items with hover/focus states.
+- Active option shows accent-colored `Check` icon.
+- Mobile: trigger is `w-full` with `justify-between`; menu width matches trigger via `var(--radix-dropdown-menu-trigger-width)`. Desktop: `w-auto`, `min-w-[160px]`.
+
+**Verification:**
+- `npm run build` passed (✓) after each fix.
+- Tested locally — queue starts correctly, engine runs, demo reset works, sort dropdown styled correctly on all breakpoints.

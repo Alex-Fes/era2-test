@@ -1,28 +1,67 @@
-import { ChevronDown, Search } from "lucide-react";
+import { Check, ChevronDown, Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/shared/ui/dropdown-menu";
 import { cn } from "@/shared/lib/utils";
+import type { QueueFilters } from "../model/queueReducer";
 
 interface QueueToolbarProps {
+  filters: QueueFilters;
+  onFilterStatus: (status: QueueFilters["status"]) => void;
+  onSort: (sort: QueueFilters["sort"]) => void;
+  onSearch: (search: string) => void;
   className?: string;
 }
 
-const filters = ["Все", "В очереди", "Идёт", "Готово", "Ошибка"];
+const STATUS_CHIPS: { key: QueueFilters["status"]; label: string }[] = [
+  { key: "all", label: "Все" },
+  { key: "queued", label: "В очереди" },
+  { key: "running", label: "Идёт" },
+  { key: "done", label: "Готово" },
+  { key: "failed", label: "Ошибка" },
+];
 
-export function QueueToolbar({ className }: QueueToolbarProps) {
+const SORT_OPTIONS: { key: QueueFilters["sort"]; label: string }[] = [
+  { key: "newest", label: "Сначала новые" },
+  { key: "oldest", label: "Сначала старые" },
+];
+
+export function QueueToolbar({ filters, onFilterStatus, onSort, onSearch, className }: QueueToolbarProps) {
+  const [localSearch, setLocalSearch] = useState(filters.search);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function handleSearchChange(value: string) {
+    setLocalSearch(value);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => onSearch(value), 300);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    };
+  }, []);
+
   return (
     <div className={cn("flex flex-col gap-3 md:flex-row md:items-center", className)}>
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
-        {filters.map((filter, index) => (
+        {STATUS_CHIPS.map((chip) => (
           <button
-            key={filter}
+            key={chip.key}
             type="button"
+            onClick={() => onFilterStatus(chip.key)}
             className={cn(
               "h-[34px] shrink-0 rounded-full px-3.5 text-[13px] font-medium transition-colors",
-              index === 0
+              filters.status === chip.key
                 ? "bg-[var(--c-accent)] text-white"
                 : "border border-[var(--c-line)] bg-[var(--c-bg-1)] text-[var(--c-fg-dim)] hover:border-[var(--c-line-2)] hover:text-[var(--c-fg)]",
             )}
           >
-            {filter}
+            {chip.label}
           </button>
         ))}
       </div>
@@ -32,21 +71,46 @@ export function QueueToolbar({ className }: QueueToolbarProps) {
           <Search className="h-3.5 w-3.5 shrink-0 text-[var(--c-fg-mute)]" />
           <input
             type="search"
+            value={localSearch}
+            onChange={(e) => handleSearchChange(e.target.value)}
             placeholder="Поиск по промпту"
             className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-[var(--c-fg-mute)]"
           />
         </label>
-        <button
-          type="button"
-          className="inline-flex h-10 items-center justify-between gap-2 rounded-full border border-[var(--c-line)] bg-[var(--c-bg-1)] px-3.5 text-[13px] text-[var(--c-fg-dim)] md:h-[34px]"
-        >
-          <span>Сначала новые</span>
-          <ChevronDown className="h-3.5 w-3.5 text-[var(--c-fg-mute)]" />
-        </button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              className="flex h-10 w-full items-center justify-between gap-2 rounded-full border border-[var(--c-line)] bg-[var(--c-bg-1)] px-3.5 text-[13px] text-[var(--c-fg-dim)] outline-none transition-colors hover:border-[var(--c-line-2)] hover:text-[var(--c-fg)] data-[state=open]:border-[var(--c-line-2)] data-[state=open]:text-[var(--c-fg)] md:h-[34px] md:w-auto"
+            >
+              <span>{SORT_OPTIONS.find((o) => o.key === filters.sort)?.label}</span>
+              <ChevronDown className="h-3.5 w-3.5 text-[var(--c-fg-mute)] transition-transform duration-150 [[data-state=open]_&]:rotate-180" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="start"
+            className="min-w-[var(--radix-dropdown-menu-trigger-width)] rounded-[12px] border border-[var(--c-line)] bg-[var(--c-bg-2)] p-1 shadow-[0_8px_24px_rgba(0,0,0,0.4)] md:min-w-[160px]"
+          >
+            {SORT_OPTIONS.map((opt) => (
+              <DropdownMenuItem
+                key={opt.key}
+                onClick={() => onSort(opt.key)}
+                className="flex cursor-pointer items-center justify-between gap-3 rounded-[8px] px-3 py-2 text-[13px] text-[var(--c-fg-dim)] transition-colors focus:bg-[var(--c-bg-1)] focus:text-[var(--c-fg)] hover:bg-[var(--c-bg-1)] hover:text-[var(--c-fg)]"
+              >
+                {opt.label}
+                {filters.sort === opt.key && (
+                  <Check className="h-3.5 w-3.5 text-[var(--c-accent-2)]" />
+                )}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
         <label className="hidden h-[34px] min-w-0 items-center gap-2 rounded-full border border-[var(--c-line)] bg-[var(--c-bg-1)] px-3.5 text-[13px] text-[var(--c-fg-dim)] lg:inline-flex lg:w-[220px]">
           <Search className="h-3.5 w-3.5 shrink-0 text-[var(--c-fg-mute)]" />
           <input
             type="search"
+            value={localSearch}
+            onChange={(e) => handleSearchChange(e.target.value)}
             placeholder="Поиск по промпту"
             className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-[var(--c-fg-mute)]"
           />

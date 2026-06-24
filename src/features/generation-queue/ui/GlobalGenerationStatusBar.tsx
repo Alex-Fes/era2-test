@@ -1,13 +1,12 @@
 import { ArrowRight, ChevronDown, FileText, Image, Music, Video } from "lucide-react";
 import type { ComponentType } from "react";
 import { useEffect, useState } from "react";
-import { generationTaskSeed } from "@/entities/generation-task";
 import type { GenerationTask, GenType } from "@/entities/generation-task";
 import { useLocation, useNavigate } from "@/shared/routing";
+import { useQueue } from "../model/useQueue";
 import { ProgressBar } from "./ProgressBar";
 
 interface GlobalGenerationStatusBarProps {
-  tasks?: GenerationTask[];
   defaultCollapsed?: boolean;
 }
 
@@ -25,15 +24,6 @@ const typeIcon: Record<GenType, ComponentType<{ className?: string }>> = {
   audio: Music,
 };
 
-function getActiveTasks(tasks: GenerationTask[]) {
-  return tasks.filter((task) => task.status === "running" || task.status === "queued");
-}
-
-function getAverageProgress(tasks: GenerationTask[]) {
-  if (tasks.length === 0) return 0;
-  const total = tasks.reduce((sum, task) => sum + task.progress, 0);
-  return Math.round(total / tasks.length);
-}
 
 function getShortPrompt(prompt: string) {
   return prompt.length > 28 ? `${prompt.slice(0, 28).trim()}...` : prompt;
@@ -107,14 +97,11 @@ function MiniTaskRow({ task }: { task: GenerationTask }) {
   );
 }
 
-export function GlobalGenerationStatusBar({
-  tasks = generationTaskSeed,
-  defaultCollapsed = false,
-}: GlobalGenerationStatusBarProps) {
+export function GlobalGenerationStatusBar({ defaultCollapsed = false }: GlobalGenerationStatusBarProps) {
+  const { activeTasks, averageProgress: avgProgress } = useQueue();
   const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const location = useLocation();
   const navigate = useNavigate();
-  const activeTasks = getActiveTasks(tasks);
   const hasMultipleTasks = activeTasks.length > 1;
   const isWorkspaceMobileTarget = ["/text", "/design", "/video", "/audio", "/create"].includes(
     location.pathname,
@@ -176,7 +163,7 @@ export function GlobalGenerationStatusBar({
 
   if (activeTasks.length === 0) return null;
 
-  const averageProgress = getAverageProgress(activeTasks);
+  const averageProgress = avgProgress;
   const firstTask = activeTasks[0];
 
   const openQueue = () => navigate("/queue");

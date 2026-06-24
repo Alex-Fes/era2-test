@@ -9,3 +9,7 @@ export { GlobalGenerationStatusBar } from "./ui/GlobalGenerationStatusBar";
 export { EmptyState } from "./ui/states/EmptyState";
 export { LoadingState } from "./ui/states/LoadingState";
 export { ErrorState } from "./ui/states/ErrorState";
+export { QueueProvider } from "./model/QueueProvider";
+export { useQueue } from "./model/useQueue";
+export type { QueueCounts } from "./model/selectors";
+export type { QueueFilters, QueueState } from "./model/queueReducer";

@@ -9,6 +9,9 @@ import { TaskActions } from "./TaskActions";
 
 interface TaskCardProps {
   task: GenerationTask;
+  onCancel?: () => void;
+  onRetry?: () => void;
+  onDelete?: () => void;
 }
 
 const typeIcon: Record<GenType, ComponentType<{ className?: string }>> = {
@@ -26,7 +29,7 @@ function getMeta(task: GenerationTask): string {
   return `${formatEta(task.etaSeconds)} · ${formatCredits(task.credits)}`;
 }
 
-export function TaskCard({ task }: TaskCardProps) {
+export function TaskCard({ task, onCancel, onRetry, onDelete }: TaskCardProps) {
   const Icon = typeIcon[task.type];
   const isRunning = task.status === "running";
 
@@ -69,7 +72,7 @@ export function TaskCard({ task }: TaskCardProps) {
                 {task.progress}%
               </span>
             </div>
-            <TaskActions status={task.status} />
+            <TaskActions status={task.status} onCancel={onCancel} onRetry={onRetry} onDelete={onDelete} />
           </div>
         </>
       )}
@@ -77,7 +80,7 @@ export function TaskCard({ task }: TaskCardProps) {
       {!isRunning && (
         <div className="mt-3 flex items-center justify-between gap-3">
           <StatusBadge status={task.status} />
-          <TaskActions status={task.status} />
+          <TaskActions status={task.status} onCancel={onCancel} onRetry={onRetry} onDelete={onDelete} />
         </div>
       )}
     </article>

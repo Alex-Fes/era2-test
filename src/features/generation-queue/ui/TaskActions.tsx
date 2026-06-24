@@ -11,6 +11,9 @@ import { cn } from "@/shared/lib/utils";
 
 interface TaskActionsProps {
   status: TaskStatus;
+  onCancel?: () => void;
+  onRetry?: () => void;
+  onDelete?: () => void;
   className?: string;
 }
 
@@ -32,20 +35,30 @@ function IconButton({
   );
 }
 
-export function TaskActions({ status, className }: TaskActionsProps) {
+export function TaskActions({ status, onCancel, onRetry, onDelete, className }: TaskActionsProps) {
   const primaryAction =
     status === "done" ? (
       <IconButton label="Скачать">
         <Download className="h-3.5 w-3.5" />
       </IconButton>
     ) : status === "failed" || status === "canceled" ? (
-      <IconButton label="Повторить">
+      <button
+        type="button"
+        aria-label="Повторить"
+        onClick={onRetry}
+        className="flex h-[34px] w-[34px] items-center justify-center rounded-[8px] border border-[var(--c-line)] bg-[var(--c-bg-1)] text-[var(--c-fg-mute)] transition-colors hover:border-[var(--c-line-2)] hover:text-[var(--c-fg)] md:h-8 md:w-8"
+      >
         <RefreshCw className="h-3.5 w-3.5 text-[var(--c-accent-2)]" />
-      </IconButton>
+      </button>
     ) : (
-      <IconButton label="Отменить">
+      <button
+        type="button"
+        aria-label="Отменить"
+        onClick={onCancel}
+        className="flex h-[34px] w-[34px] items-center justify-center rounded-[8px] border border-[var(--c-line)] bg-[var(--c-bg-1)] text-[var(--c-fg-mute)] transition-colors hover:border-[var(--c-line-2)] hover:text-[var(--c-fg)] md:h-8 md:w-8"
+      >
         <X className="h-3.5 w-3.5" />
-      </IconButton>
+      </button>
     );
 
   return (
@@ -62,7 +75,7 @@ export function TaskActions({ status, className }: TaskActionsProps) {
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="border-[var(--c-line)] bg-[var(--c-bg-2)]">
-          <DropdownMenuItem>Удалить</DropdownMenuItem>
+          <DropdownMenuItem onClick={onDelete}>Удалить</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

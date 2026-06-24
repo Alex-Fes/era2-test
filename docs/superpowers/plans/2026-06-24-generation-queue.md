@@ -223,11 +223,11 @@
 - Modify: `src/features/generation-queue/index.ts`
 - Modify: `src/app/providers/AppProviders.tsx`
 
-- [ ] Define queue state shape: tasks, view filters, loading, initialization error.
-- [ ] Implement actions for initialize, cancel, retry, delete, clear done, filter, sort, search, tick, fail, complete, start queued.
-- [ ] Keep all state transitions in reducer.
-- [ ] Add selectors for counts, active tasks, visible tasks, average progress.
-- [ ] Mount provider globally.
+- [x] Define queue state shape: tasks, view filters, loading, initialization error.
+- [x] Implement actions for initialize, cancel, retry, delete, clear done, filter, sort, search, tick, fail, complete, start queued.
+- [x] Keep all state transitions in reducer.
+- [x] Add selectors for counts, active tasks, visible tasks, average progress.
+- [x] Mount provider globally.
 
 ### Task 12: Wire UI To Queue Store
 
@@ -236,10 +236,10 @@
 - Modify: `src/widgets/generation-queue/ui/GenerationQueue.tsx`
 - Modify: `src/features/generation-queue/ui/GlobalGenerationStatusBar.tsx`
 
-- [ ] Replace static seed props with `useQueue`.
-- [ ] Wire filters, sorting, search, and buttons.
-- [ ] Ensure page and global status bar read the same store.
-- [ ] Navigate status bar click to `/queue` via `useNavigate`.
+- [x] Replace static seed props with `useQueue`.
+- [x] Wire filters, sorting, search, and buttons.
+- [x] Ensure page and global status bar read the same store.
+- [x] Navigate status bar click to `/queue` via `useNavigate`.
 
 ### Task 13: Add Mock Queue Engine
 
@@ -247,14 +247,14 @@
 - Create: `src/features/generation-queue/model/queueEngine.ts`
 - Modify: `src/features/generation-queue/model/QueueProvider.tsx`
 
-- [ ] Enforce `MAX_CONCURRENT = 2`.
-- [ ] Start next queued task FIFO by `createdAt`.
-- [ ] Tick running tasks every roughly 400-700ms.
-- [ ] Use type-dependent durations: video/audio slower than text/image.
-- [ ] Complete tasks at 100%.
-- [ ] Fail running tasks with about 15% probability and one of the required error messages.
-- [ ] Clean all timers on unmount.
-- [ ] Prevent progress ticks after cancel/delete.
+- [x] Enforce `MAX_CONCURRENT = 2`.
+- [x] Start next queued task FIFO by `createdAt`.
+- [x] Tick running tasks every roughly 400-700ms.
+- [x] Use type-dependent durations: video/audio slower than text/image.
+- [x] Complete tasks at 100%.
+- [x] Fail running tasks with about 15% probability and one of the required error messages.
+- [x] Clean all timers on unmount.
+- [x] Prevent progress ticks after cancel/delete.
 
 ### Task 14: Add Persistence And Initialization States
 
@@ -262,26 +262,26 @@
 - Modify: `src/features/generation-queue/model/QueueProvider.tsx`
 - Modify: `src/features/generation-queue/model/queueReducer.ts`
 
-- [ ] Save queue state to `localStorage`.
-- [ ] Restore state on reload.
-- [ ] Decide and document restore behavior: running tasks become queued on reload unless we explicitly choose resume.
-- [ ] Emulate initial loading delay around 600ms.
-- [ ] Emulate possible initialization error with retry.
+- [x] Save queue state to `localStorage`.
+- [x] Restore state on reload.
+- [x] Decide and document restore behavior: running tasks become queued on reload unless we explicitly choose resume.
+- [x] Emulate initial loading delay around 600ms.
+- [x] Emulate possible initialization error with retry.
 
 ### Task 15: Required Verification
 
 **Files:**
 - Update: `docs/worklog/generation-queue.md`
 
-- [ ] Run `npm run build`.
-- [ ] Run `npm run lint`.
-- [ ] Verify max two running tasks.
-- [ ] Verify cancel stops progress immediately.
-- [ ] Verify retry returns failed/canceled tasks to queue.
-- [ ] Verify status bar hidden when no active tasks.
-- [ ] Verify status bar and queue page counts match.
-- [ ] Verify reload restores queue from `localStorage`.
-- [ ] Record results in worklog.
+- [x] Run `npm run build`.
+- [x] Run `npm run lint`.
+- [x] Verify max two running tasks (browser).
+- [x] Verify cancel stops progress immediately (browser).
+- [x] Verify retry returns failed/canceled tasks to queue (browser).
+- [x] Verify status bar hidden when no active tasks (browser).
+- [x] Verify status bar and queue page counts match (browser).
+- [x] Verify reload restores queue from `localStorage` (browser).
+- [x] Record results in worklog.
 
 ## Phase 3: Bonus Tasks After Required Scope
 
