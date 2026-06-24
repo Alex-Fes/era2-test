@@ -164,3 +164,58 @@ This file records what was done, why it was done, and which decisions were made 
 - `npm run build` passed.
 - `npm run lint` passed with 0 errors and existing warnings only.
 - Opened `http://localhost:8080/queue` successfully in browser at desktop viewport.
+
+### Tablet And Mobile Layout Pass
+
+**Done:**
+- Checked tablet node `2:366` through Desktop Bridge Plugin API.
+- Checked mobile node `2:557` through Desktop Bridge Plugin API.
+- Updated queue content spacing:
+  - mobile body: `16px` horizontal padding, `24px` top padding, `48px` bottom padding, `20px` vertical gap;
+  - tablet body: `32px` horizontal padding, `40px` top padding, `80px` bottom padding, `24px` vertical gap.
+- Updated title typography:
+  - mobile title `26px`;
+  - tablet/desktop title `30px`.
+- Hid `Очистить готовые` on mobile because the mobile Figma body starts with title/subtitle only.
+- Updated stats layout:
+  - mobile: 2x2 grid with `10px` gap, `82px` card height, `14px` padding, `24px` number text;
+  - tablet and desktop: 4 columns, `93px` card height, `18px/16px` padding, `28px` number text.
+- Updated toolbar behavior:
+  - mobile: status chips only, horizontally scrollable;
+  - tablet/desktop: chips plus sort control;
+  - search remains desktop-only for now because it is an added logical control, not part of the mobile node.
+- Updated task presentation:
+  - tablet uses horizontal task rows from the tablet Figma node;
+  - mobile uses stacked cards from the mobile Figma node;
+  - mobile task thumbnails are `48 x 48` with `12px` radius;
+  - mobile running cards use `top -> progress -> bottom row` ordering.
+- Updated action buttons to be `34 x 34` on mobile and `32 x 32` from tablet upward.
+
+**Why:**
+- The first implementation used `lg` as the breakpoint for rows, which made tablet render mobile cards. The Figma tablet node uses horizontal rows at 768px.
+- Mobile Figma has a simplified toolbar and no clear button in the page body.
+
+**Verification:**
+- `npm run build` passed.
+- `npm run lint` passed with 0 errors and existing warnings only.
+- Opened `http://localhost:8080/queue` and resized to tablet/mobile viewports. The global `DailyCheckIn` popup covered the screenshots, so detailed visual inspection should be repeated with that popup dismissed.
+
+### Mobile Controls Restored
+
+**Done:**
+- Returned `Очистить готовые` to mobile as a full-width outline button under the page title.
+- Returned search to mobile as a full-width rounded input inside the toolbar area.
+- Returned sorting to mobile as a full-width rounded control under search.
+- Kept status chips horizontally scrollable above search/sort.
+- Preserved tablet/desktop compact behavior:
+  - tablet/desktop keep sort beside chips;
+  - desktop keeps search inline;
+  - mobile stacks controls vertically to avoid clipping.
+
+**Why:**
+- Hiding controls on mobile made the mobile page functionally incomplete.
+- A stacked mobile control group keeps feature parity while fitting the 390px layout cleanly.
+
+**Verification:**
+- `npm run build` passed.
+- `npm run lint` passed with 0 errors and existing warnings only.

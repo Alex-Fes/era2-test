@@ -33,12 +33,12 @@ export function TaskCard({ task }: TaskCardProps) {
   return (
     <article
       className={cn(
-        "rounded-[16px] border bg-[var(--c-bg-1)] p-3.5 lg:hidden",
+        "rounded-[16px] border bg-[var(--c-bg-1)] p-3.5 md:hidden",
         isRunning ? "border-[rgba(232,84,32,0.35)]" : "border-[var(--c-line)]",
       )}
     >
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#3a1a0a] to-[var(--c-bg-2)] text-[var(--c-accent-2)]">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-gradient-to-br from-[#3a1a0a] to-[var(--c-bg-2)] text-[var(--c-accent-2)]">
           <Icon className="h-[18px] w-[18px]" />
         </div>
         <div className="min-w-0 flex-1">
@@ -58,26 +58,25 @@ export function TaskCard({ task }: TaskCardProps) {
       </div>
 
       {isRunning && (
-        <div className="mt-3">
-          <div className="mb-1.5 flex items-center justify-between">
-            <StatusBadge status={task.status} />
-            <span className="font-mono text-xs font-medium text-[var(--c-accent-2)]">
-              {task.progress}%
-            </span>
+        <>
+          <div className="mt-3">
+            <ProgressBar value={task.progress} />
           </div>
-          <ProgressBar value={task.progress} />
-        </div>
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <StatusBadge status={task.status} />
+              <span className="font-mono text-xs font-medium text-[var(--c-accent-2)]">
+                {task.progress}%
+              </span>
+            </div>
+            <TaskActions status={task.status} />
+          </div>
+        </>
       )}
 
       {!isRunning && (
         <div className="mt-3 flex items-center justify-between gap-3">
           <StatusBadge status={task.status} />
-          <TaskActions status={task.status} />
-        </div>
-      )}
-
-      {isRunning && (
-        <div className="mt-3 flex justify-end">
           <TaskActions status={task.status} />
         </div>
       )}

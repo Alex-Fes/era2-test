@@ -25,7 +25,7 @@ function IconButton({
     <button
       type="button"
       aria-label={label}
-      className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--c-line)] bg-[var(--c-bg-1)] text-[var(--c-fg-mute)] transition-colors hover:border-[var(--c-line-2)] hover:text-[var(--c-fg)]"
+      className="flex h-[34px] w-[34px] items-center justify-center rounded-[8px] border border-[var(--c-line)] bg-[var(--c-bg-1)] text-[var(--c-fg-mute)] transition-colors hover:border-[var(--c-line-2)] hover:text-[var(--c-fg)] md:h-8 md:w-8"
     >
       {children}
     </button>
@@ -56,7 +56,7 @@ export function TaskActions({ status, className }: TaskActionsProps) {
           <button
             type="button"
             aria-label="Дополнительные действия"
-            className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--c-line)] bg-[var(--c-bg-1)] text-[var(--c-fg-mute)] transition-colors hover:border-[var(--c-line-2)] hover:text-[var(--c-fg)]"
+            className="flex h-[34px] w-[34px] items-center justify-center rounded-[8px] border border-[var(--c-line)] bg-[var(--c-bg-1)] text-[var(--c-fg-mute)] transition-colors hover:border-[var(--c-line-2)] hover:text-[var(--c-fg)] md:h-8 md:w-8"
           >
             <MoreHorizontal className="h-3.5 w-3.5" />
           </button>

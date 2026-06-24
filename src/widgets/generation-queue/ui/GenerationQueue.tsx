@@ -32,24 +32,31 @@ export function GenerationQueue() {
 
   return (
     <div className="min-h-[calc(100vh-var(--header-height,64px))] bg-[var(--c-bg)]">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 py-8 sm:px-6 lg:px-20 xl:px-40 lg:py-10 lg:pb-20">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-4 pb-12 pt-6 md:gap-6 md:px-8 md:pb-20 md:pt-10 lg:px-20 xl:px-40">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-[30px] font-bold leading-tight tracking-normal text-[var(--c-fg)]">
+            <h1 className="text-[26px] font-bold leading-tight tracking-normal text-[var(--c-fg)] md:text-[30px]">
               Очередь генераций
             </h1>
-            <p className="mt-1 text-[15px] text-[var(--c-fg-mute)]">
+            <p className="mt-1 text-sm text-[var(--c-fg-mute)] md:text-[15px]">
               Все ваши задачи в реальном времени
             </p>
           </div>
           <Button
             type="button"
             variant="outline"
-            className="h-10 w-fit rounded-full border-[var(--c-line)] px-4 text-sm text-[var(--c-fg-dim)]"
+            className="hidden h-10 w-fit rounded-full border-[var(--c-line)] px-4 text-sm text-[var(--c-fg-dim)] sm:inline-flex"
           >
             Очистить готовые
           </Button>
         </div>
+        <Button
+          type="button"
+          variant="outline"
+          className="h-10 w-full rounded-full border-[var(--c-line)] text-sm text-[var(--c-fg-dim)] sm:hidden"
+        >
+          Очистить готовые
+        </Button>
 
         <QueueStats counts={counts} />
         <QueueToolbar />

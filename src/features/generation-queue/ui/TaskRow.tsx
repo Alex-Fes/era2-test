@@ -33,7 +33,7 @@ export function TaskRow({ task }: TaskRowProps) {
   return (
     <article
       className={cn(
-        "hidden min-h-[84px] items-center gap-4 rounded-[16px] border bg-[var(--c-bg-1)] px-4 py-3.5 lg:flex",
+        "hidden min-h-[84px] items-center gap-4 rounded-[16px] border bg-[var(--c-bg-1)] px-4 py-3.5 md:flex",
         isRunning ? "border-[rgba(232,84,32,0.35)]" : "border-[var(--c-line)]",
       )}
     >
