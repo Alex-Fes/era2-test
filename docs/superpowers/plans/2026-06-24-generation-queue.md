@@ -290,11 +290,11 @@
 **Files:**
 - Create test files only after confirming current test setup or adding no new dependency.
 
-- [ ] Check whether the project already has a test runner.
-- [ ] Ask before adding a test dependency if none exists.
-- [ ] Cover status transitions.
-- [ ] Cover max concurrent limit.
-- [ ] Cover cancel/retry/delete behavior.
+- [x] Check whether the project already has a test runner.
+- [x] Ask before adding a test dependency if none exists.
+- [x] Cover status transitions.
+- [x] Cover max concurrent limit.
+- [x] Cover cancel/retry/delete behavior.
 
 ### Task 17: Optional UX Enhancements
 
