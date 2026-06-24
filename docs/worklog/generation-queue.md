@@ -372,7 +372,36 @@ This file records what was done, why it was done, and which decisions were made 
 - `npm run build` passed (✓).
 - `npm run lint` passed (0 errors, 16 pre-existing fast-refresh warnings only).
 
-## Open Items After Phase 2
+## Phase 3: Bonus Tasks
+
+### Task 17: UX Enhancements
+
+**Type filter:**
+- Added `type: GenType | "all"` to `QueueFilters` in the reducer.
+- Added `SET_FILTER_TYPE` action and `setFilterType` in `useQueue`.
+- `selectVisibleTasks` now filters by type before applying search.
+- `QueueToolbar`: new icon-based type filter row (Все / Текст / Изображение / Видео / Аудио). Icons show on all breakpoints; labels appear from `sm` upward. Active type has `bg-[var(--c-bg-3)]` highlight with `aria-pressed`.
+
+**Undo for delete and clear done:**
+- Added `RESTORE_TASKS` action to reducer: merges tasks back by id (deduplicates).
+- Added `restoreTasks` to `useQueue`.
+- `GenerationQueue` widget: local `undoPending` state + 5s `setTimeout`. On delete or clearDone, saves removed tasks and shows a slide-up undo toast. Clicking «Отменить» dispatches `RESTORE_TASKS` and clears the timer. Toast has `aria-live="polite"` for screen readers.
+
+**prefers-reduced-motion:**
+- `ProgressBar`: added `motion-reduce:transition-none` to width transition.
+- `animate-progress-ring` in `styles.css`: added `@media (prefers-reduced-motion: reduce)` block that disables animation and sets a static `stroke-dashoffset: 54` (half-filled indicator).
+- Status bar expand/collapse animations already had `motion-reduce` coverage from Phase 1.
+
+**Aria / accessibility:**
+- `ProgressBar`: replaced `aria-hidden` with `role="progressbar"`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`.
+- `QueueStats` cards: added `aria-label` combining label and count (e.g. «В очереди: 3»).
+- Status filter chips and type filter buttons: added `aria-pressed` for current selection state.
+- Undo toast: `aria-live="polite"` + `aria-atomic="true"`.
+
+**Verification:**
+- `npm run build` passed (✓).
+
+## Open Items After Phase 3
 
 - Task 15 browser checks pending: max 2 concurrent, cancel stops progress, retry queues task, status bar hides when idle, counts match between bar and page, localStorage restore.
 - Phase 3 (bonus) not started: tests, undo/optimistic UI, type filter, keyboard/aria improvements.

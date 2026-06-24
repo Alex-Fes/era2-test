@@ -44,6 +44,10 @@ export function selectVisibleTasks(tasks: GenerationTask[], filters: QueueFilter
     result = result.filter((t) => t.status === (filters.status as TaskStatus));
   }
 
+  if (filters.type !== "all") {
+    result = result.filter((t) => t.type === filters.type);
+  }
+
   if (filters.search.trim()) {
     const q = filters.search.trim().toLowerCase();
     result = result.filter((t) => t.prompt.toLowerCase().includes(q));

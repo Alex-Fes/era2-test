@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { generationTaskSeed, type TaskStatus } from "@/entities/generation-task";
+import { generationTaskSeed, type GenerationTask, type GenType, type TaskStatus } from "@/entities/generation-task";
 import { useQueueContext } from "./QueueProvider";
 import {
   selectActiveTasks,
@@ -59,11 +59,17 @@ export function useQueue() {
     setFilterStatus(status: QueueFilters["status"] | TaskStatus) {
       dispatch({ type: "SET_FILTER_STATUS", payload: status as QueueFilters["status"] });
     },
+    setFilterType(type: GenType | "all") {
+      dispatch({ type: "SET_FILTER_TYPE", payload: type });
+    },
     setSort(sort: QueueFilters["sort"]) {
       dispatch({ type: "SET_SORT", payload: sort });
     },
     setSearch(search: string) {
       dispatch({ type: "SET_SEARCH", payload: search });
+    },
+    restoreTasks(tasks: GenerationTask[]) {
+      dispatch({ type: "RESTORE_TASKS", payload: tasks });
     },
   };
 }

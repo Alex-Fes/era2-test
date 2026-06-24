@@ -81,8 +81,9 @@ export class QueueEngine {
       }
 
       if (progress >= 100) {
+        const startedAt = this.startedAt.get(task.id) ?? Date.now();
         this.stopTimer(task.id);
-        const durationSeconds = Math.round((Date.now() - (this.startedAt.get(task.id) ?? 0)) / 1000);
+        const durationSeconds = Math.round((Date.now() - startedAt) / 1000);
         this.dispatch({ type: "COMPLETE", payload: { id: task.id, durationSeconds } });
         return;
       }

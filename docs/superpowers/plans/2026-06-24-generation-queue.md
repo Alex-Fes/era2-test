@@ -301,11 +301,11 @@
 **Files:**
 - Modify feature UI/model files as needed.
 
-- [ ] Add undo for delete or clear done.
-- [ ] Add type filter.
-- [ ] Add collapsed status bar state.
-- [ ] Add reduced-motion-friendly animations.
-- [ ] Improve keyboard focus and aria labels.
+- [x] Add undo for delete or clear done.
+- [x] Add type filter.
+- [x] Add collapsed status bar state.
+- [x] Add reduced-motion-friendly animations.
+- [x] Improve keyboard focus and aria labels.
 
 ## Handoff Notes
 

@@ -1,7 +1,8 @@
-import type { GenerationTask, TaskStatus } from "@/entities/generation-task";
+import type { GenerationTask, GenType, TaskStatus } from "@/entities/generation-task";
 
 export interface QueueFilters {
   status: TaskStatus | "all";
+  type: GenType | "all";
   sort: "newest" | "oldest";
   search: string;
 }
@@ -26,12 +27,14 @@ export type QueueAction =
   | { type: "DELETE"; payload: { id: string } }
   | { type: "CLEAR_DONE" }
   | { type: "SET_FILTER_STATUS"; payload: QueueFilters["status"] }
+  | { type: "SET_FILTER_TYPE"; payload: QueueFilters["type"] }
   | { type: "SET_SORT"; payload: QueueFilters["sort"] }
-  | { type: "SET_SEARCH"; payload: string };
+  | { type: "SET_SEARCH"; payload: string }
+  | { type: "RESTORE_TASKS"; payload: GenerationTask[] };
 
 export const initialState: QueueState = {
   tasks: [],
-  filters: { status: "all", sort: "newest", search: "" },
+  filters: { status: "all", type: "all", sort: "newest", search: "" },
   loading: true,
   error: null,
 };
@@ -128,11 +131,20 @@ export function queueReducer(state: QueueState, action: QueueAction): QueueState
     case "SET_FILTER_STATUS":
       return { ...state, filters: { ...state.filters, status: action.payload } };
 
+    case "SET_FILTER_TYPE":
+      return { ...state, filters: { ...state.filters, type: action.payload } };
+
     case "SET_SORT":
       return { ...state, filters: { ...state.filters, sort: action.payload } };
 
     case "SET_SEARCH":
       return { ...state, filters: { ...state.filters, search: action.payload } };
+
+    case "RESTORE_TASKS": {
+      const existingIds = new Set(state.tasks.map((t) => t.id));
+      const toRestore = action.payload.filter((t) => !existingIds.has(t.id));
+      return { ...state, tasks: [...state.tasks, ...toRestore] };
+    }
 
     default:
       return state;

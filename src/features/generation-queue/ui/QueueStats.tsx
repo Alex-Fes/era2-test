@@ -19,6 +19,7 @@ export function QueueStats({ counts, className }: QueueStatsProps) {
       {stats.map((stat) => (
         <article
           key={stat.key}
+          aria-label={`${stat.label}: ${counts[stat.key]}`}
           className="min-h-[82px] rounded-[16px] border border-[var(--c-line)] bg-[var(--c-bg-1)] px-3.5 py-3.5 md:min-h-[93px] md:px-[18px] md:py-4"
         >
           <div className="flex items-center gap-2 text-[13px] text-[var(--c-fg-mute)]">

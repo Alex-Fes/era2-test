@@ -452,6 +452,13 @@ body:not(.dark) {
   animation: progressRing 4s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-progress-ring {
+    animation: none;
+    stroke-dashoffset: 54;
+  }
+}
+
 /* ─── Gradient mesh background ─── */
 @keyframes meshFloat {
   0% { background-position: 0% 0%; }
