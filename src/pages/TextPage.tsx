@@ -166,7 +166,7 @@ const TextPage = () => {
     <ErrorBoundary>
     <div className="flex flex-col h-[calc(100vh-var(--header-height,64px))] mesh-background" style={{ background: c.bg }}>
       {/* ─── Chat area ─── */}
-      <div className="flex-1 overflow-y-auto relative z-[1]">
+      <div className="era-statusbar-content-reserve flex-1 overflow-y-auto relative z-[1]">
         <div className="sticky top-0 z-20 flex justify-center py-2" style={{ background: "color-mix(in oklab, var(--c-bg) 85%, transparent)", backdropFilter: "blur(12px)" }}>
           <div className="relative">
             <button
@@ -239,7 +239,7 @@ const TextPage = () => {
       </div>
 
       {/* ─── Input area ─── */}
-      <div className="shrink-0 px-3 sm:px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-2 relative z-[1]" style={{ background: c.bg }}>
+      <div data-workspace-composer className="shrink-0 px-3 sm:px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-2 relative z-[1]" style={{ background: c.bg }}>
         <div className="max-w-[780px] mx-auto">
           <WorkspaceTabs variant="attached" />
 

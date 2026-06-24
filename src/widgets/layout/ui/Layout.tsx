@@ -46,6 +46,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <main
           className={cn(
             "transition-all duration-300",
+            // Workspace pages own a fixed-height app shell (internal scroll + sticky
+            // composer). Reserving space on <main> would grow the page past the
+            // viewport and scroll the whole shell, composer included. Those pages
+            // apply the reserve to their inner scroll area instead.
+            !isWorkspace && "era-statusbar-content-reserve",
             !isFullWidth && (sidebarCollapsed ? "lg:pl-14" : "lg:pl-[200px]"),
           )}
         >

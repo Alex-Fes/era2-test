@@ -194,11 +194,11 @@
 - Create: `src/features/generation-queue/ui/GlobalGenerationStatusBar.tsx`
 - Modify: `src/app/App.tsx`
 
-- [ ] Implement hidden, one-task, and multi-task visual states using static props or temporary seed selectors.
-- [ ] Desktop/tablet placement: fixed bottom-right, about 24px offset.
-- [ ] Mobile placement: full-width fixed bottom panel with safe-area support.
-- [ ] Include link/action text `Открыть очередь ->`.
-- [ ] Keep animation subtle and avoid layout jumping.
+- [x] Implement hidden, one-task, and multi-task visual states using static props or temporary seed selectors.
+- [x] Desktop/tablet placement: fixed bottom-right, about 24px offset.
+- [x] Mobile placement: full-width fixed bottom panel with safe-area support.
+- [x] Include link/action text `Открыть очередь ->`.
+- [x] Keep animation subtle and avoid layout jumping.
 
 ### Task 10: Visual Review Gate
 

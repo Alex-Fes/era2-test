@@ -4,6 +4,7 @@ import { Layout } from "@/widgets/layout";
 import { ErrorBoundary } from "@/components/shared/ErrorBoundary";
 import { OnboardingTour } from "@/features/onboarding";
 import { CopyToastProvider } from "@/features/copy-toast";
+import { GlobalGenerationStatusBar } from "@/features/generation-queue";
 import { DailyCheckIn } from "@/features/promo";
 import { CornerPromo } from "@/features/promo";
 
@@ -17,6 +18,7 @@ export default function App() {
       </Layout>
       <OnboardingTour />
       <CopyToastProvider />
+      <GlobalGenerationStatusBar />
       <DailyCheckIn />
       <CornerPromo />
     </AppProviders>

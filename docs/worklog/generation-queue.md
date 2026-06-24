@@ -219,3 +219,131 @@ This file records what was done, why it was done, and which decisions were made 
 **Verification:**
 - `npm run build` passed.
 - `npm run lint` passed with 0 errors and existing warnings only.
+
+### Global Status Bar UI
+
+**Done:**
+- Checked desktop placement node `2:701` through Figma Console/Desktop Bridge.
+- Checked status states node `2:788` through Figma Console/Desktop Bridge.
+- Added `src/features/generation-queue/ui/GlobalGenerationStatusBar.tsx`.
+- Exported the status bar through `src/features/generation-queue/index.ts`.
+- Mounted the status bar globally in `src/app/App.tsx`.
+- Implemented UI-only states:
+  - hidden when there are no active tasks;
+  - single task card;
+  - multi task card;
+  - collapsed pill support for later wiring.
+- Used temporary active-task selection from `generationTaskSeed` until Phase 2 introduces the shared queue store.
+- Added `/queue` navigation through the existing `useNavigate` router hook.
+- Matched the Figma status bar direction:
+  - desktop/tablet fixed bottom-right with `24px` offset;
+  - mobile fixed full-width bottom panel with safe-area padding;
+  - `18px` card radius, `8px/10px` inner thumbnails, `era/bg-2` fill, accent border and subtle glow.
+
+**Why:**
+- The global status bar is part of the UI transfer gate and should appear across pages before business logic is introduced.
+- Keeping it seed-driven for now avoids introducing reducer/provider behavior ahead of the agreed UI-first order.
+
+**Verification:**
+- `npm run build` passed.
+- `npm run lint` passed with 0 errors and existing warnings only.
+- Opened `http://localhost:8080/queue` at desktop `1440 x 920`; the status bar region and `Открыть очередь` action are present.
+- Opened `http://localhost:8080/queue` at mobile `390 x 844`; the status bar remains present as the bottom panel.
+- Browser console showed only the React DevTools development hint, no app errors.
+
+### Global Status Bar Collapse And Single-State Refinement
+
+**Done:**
+- Checked Figma node `2:844` for the expanded multi-task state.
+- Checked Figma node `2:809` for the one-task state.
+- Checked Figma node `2:794` for the collapsed state.
+- Replaced the header spinner with the existing project progress-ring pattern from `GenerationLoader` / `.animate-progress-ring`.
+- Added internal expanded/collapsed state for status bars with two or more active tasks.
+- Made the expanded multi-task header collapse the status bar.
+- Made the collapsed pill expand the status bar instead of navigating away.
+- Kept the one-task state as a separate `300px` card with the right-side queue navigation arrow and no collapse behavior.
+
+**Why:**
+- The Figma states separate one active generation from multiple active generations.
+- Collapse/expand is only meaningful when two or more queue items are active; a single item should navigate to the queue page instead.
+- Reusing the existing progress-ring animation keeps the status indicator consistent with the project without adding dependencies.
+
+**Verification:**
+- `npm run build` passed.
+- `npm run lint` passed with 0 errors and existing warnings only.
+- Browser MCP check on `http://localhost:8080/queue` confirmed expanded multi-task state, collapse to pill, and expand back to multi-task state.
+
+### Collapsed Status Bar Match
+
+**Done:**
+- Rechecked exact Figma node `2:790` for `StatusBar/collapsed`.
+- Adjusted collapsed status bar to a fixed compact pill instead of a full-width mobile panel.
+- Matched collapsed pill structure more closely: `37px` height, `180px` minimum width, `14/16px` horizontal padding, `8px` gap, rounded-full shape, `era/bg-2` fill, accent border, and `0 8px 24px` shadow.
+- Changed the collapsed indicator to the Figma-like stroked circular mark without the inner `E`.
+- Added Russian pluralization for the collapsed generation count.
+
+**Why:**
+- The exact collapsed node is a compact hug-content pill, while the previous implementation inherited the full-width mobile status-bar behavior.
+
+**Verification:**
+- `npm run build` passed.
+- `npm run lint` passed with 0 errors and existing warnings only.
+
+### Mobile Status Bar Placement And Motion
+
+**Done:**
+- Checked Figma node `2:946` for mobile chat placement.
+- Checked exact mobile status wrapper node `2:971`.
+- Added expand/collapse animations with `prefers-reduced-motion` support.
+- Centered collapsed status pill content and kept its fixed compact width.
+- Added global status-bar reserve CSS variables from `GlobalGenerationStatusBar`.
+- Added `era-statusbar-content-reserve` to `Layout` so page content gets bottom space when the fixed status bar is visible.
+- Added a mobile-only extra reserve for workspace pages with a composer (`/text`, `/design`, `/video`, `/audio`, `/create`).
+- Added mobile-specific multi-task status bar rendering:
+  - compact `55px` panel;
+  - `14px` radius;
+  - `52px` header row;
+  - `3px` progress line;
+  - list/footer hidden on mobile;
+  - desktop/tablet expanded list behavior preserved.
+
+**Why:**
+- In Figma mobile, the status bar sits above the composer/chat input and does not cover it.
+- A fixed global component needs a matching content reserve; otherwise the last page content can be hidden under the status bar.
+- The mobile design is intentionally compact, unlike the desktop expanded multi-task card.
+
+**Verification:**
+- `npm run build` passed.
+- `npm run lint` passed with 0 errors and existing warnings only.
+- Browser MCP check on `http://localhost:8080/text` at mobile viewport confirmed the compact status bar renders as a `351 x 57` fixed panel and does not cover the prompt input in the checked state.
+
+### Content Reserve Placement Fix
+
+**Problem:**
+- The previous step put `era-statusbar-content-reserve` (a `padding-bottom`) directly on `<main>` in `Layout`.
+- Workspace pages (`/text`, `/design`, `/video`, `/audio`) are a fixed-height app shell: an outer `h-[calc(100vh-header)]` flex column with an inner `flex-1 overflow-y-auto` scroll area and a sticky `shrink-0` composer.
+- Padding on `<main>` grew the page past the viewport, which scrolled the whole shell (composer included) instead of only the chat content.
+
+**Done:**
+- `Layout`: apply `era-statusbar-content-reserve` to `<main>` only for non-workspace pages (those scroll with the body, so the reserve is correct there).
+- Workspace pages: moved the reserve onto their inner `flex-1 overflow-y-auto` scroll area, so only the chat content reserves space and the composer stays put.
+- Removed the `--generation-statusbar-mobile-reserve-extra` variable and the matching `calc()` in the mobile `era-statusbar-content-reserve` rule. It was a workaround for the broken `<main>` approach (it added the composer height to the reserve); with the composer as a separate flex sibling it is no longer needed.
+
+**Why:**
+- The reserve must affect only the scrollable content, not the whole shell, otherwise the always-visible composer scrolls away.
+
+### Mobile Status Bar Lifted Above Composer
+
+**Problem:**
+- On mobile workspace pages the status bar used a hardcoded `--generation-statusbar-mobile-bottom: 175px`, but composers differ in height (and the textarea auto-resizes), so the bar sat on top of the composer on taller pages (e.g. `/video`).
+
+**Done:**
+- Tagged every workspace composer wrapper with `data-workspace-composer` (`/text`, `/video`, `/audio`, `/design`).
+- `GlobalGenerationStatusBar`: replaced the static `175px` with a dedicated effect that measures the composer via `ResizeObserver` and sets `--generation-statusbar-mobile-bottom = composer height + 12px gap`.
+- The effect re-runs on route change (`location.pathname`) so the active composer is picked up when navigating between workspace pages; it falls back to a `12px` offset on non-workspace pages.
+
+**Why:**
+- The bar must float just above whatever composer is currently mounted and follow its height as the textarea grows, instead of relying on a single fixed value.
+
+**Verification:**
+- `npm run build` passed.

@@ -5,6 +5,7 @@ export { TaskCard } from "./ui/TaskCard";
 export { StatusBadge } from "./ui/StatusBadge";
 export { ProgressBar } from "./ui/ProgressBar";
 export { TaskActions } from "./ui/TaskActions";
+export { GlobalGenerationStatusBar } from "./ui/GlobalGenerationStatusBar";
 export { EmptyState } from "./ui/states/EmptyState";
 export { LoadingState } from "./ui/states/LoadingState";
 export { ErrorState } from "./ui/states/ErrorState";

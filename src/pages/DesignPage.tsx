@@ -216,7 +216,7 @@ const DesignPage = () => {
     <ErrorBoundary>
     <div className="flex flex-col h-[calc(100vh-var(--header-height,64px))] mesh-background">
       {/* Scrollable area: chat (welcome OR feed) + catalog below */}
-      <div className="flex-1 overflow-y-auto w-full relative z-[1]">
+      <div className="era-statusbar-content-reserve flex-1 overflow-y-auto w-full relative z-[1]">
         <div className="sticky top-0 z-20 flex justify-center py-2" style={{ background: "color-mix(in oklab, var(--c-bg) 85%, transparent)", backdropFilter: "blur(12px)" }}>
           <div className="relative" data-capsule-dropdown>
             <button onClick={() => setCapsuleOpen(!capsuleOpen)} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[13px] font-medium hover:opacity-90 transition-opacity" style={{ background: "var(--c-bg-1)", border: "1px solid var(--c-line)", color: "var(--c-fg)" }}>
@@ -304,7 +304,7 @@ const DesignPage = () => {
       </div>
 
       {/* Sticky input area */}
-      <div className={cn("shrink-0 px-4 lg:px-6 pb-4 pt-1.5 bg-[var(--bg-primary)] relative z-[1]")}>
+      <div data-workspace-composer className={cn("shrink-0 px-4 lg:px-6 pb-4 pt-1.5 bg-[var(--bg-primary)] relative z-[1]")}>
         <div className="max-w-[780px] mx-auto">
           <WorkspaceTabs variant="attached" />
           <div ref={inputAreaRef} className={isGenerating ? "glow-border-active" : "glow-border-idle"}>

@@ -354,12 +354,64 @@
   50% { opacity: 1; }
 }
 
+@keyframes statusbar-expand {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes statusbar-collapse {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .animate-fade-in-up {
   animation: fadeInUp 0.35s ease-out both;
 }
 
 .animate-pulse-dot {
   animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+.animate-statusbar-expand {
+  animation: statusbar-expand 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: bottom right;
+}
+
+.animate-statusbar-collapse {
+  animation: statusbar-collapse 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: bottom right;
+}
+
+.era-statusbar-content-reserve {
+  padding-bottom: var(--generation-statusbar-reserve, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-statusbar-expand,
+  .animate-statusbar-collapse {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .era-statusbar-content-reserve {
+    padding-bottom: var(
+      --generation-statusbar-mobile-reserve,
+      var(--generation-statusbar-reserve, 0px)
+    );
+  }
 }
 
 body:not(.dark) {
